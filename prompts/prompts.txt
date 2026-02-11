@@ -1,0 +1,208 @@
+=====================================================================
+PART 1: STANDARD PROMPTS (Reference: Louvain Ground Truth)
+=====================================================================
+
+=== PROMPT STRATEGY PC-1: Zero-Shot Baseline ===
+Function: prompt_comm1
+
+This is an community detection problem,
+
+In an undirected graph the nodes are numbered from 0 to {len(label_list)}, and the edges are :
+{edges_graph} This edges are provided as list of tuples of nodes which are connected by edges
+
+Community labels of each node are given in following list of tuples
+where in each tuple first element represents node and second element represents community which node belongs to :
+{true_labels}
+
+If node {msk_ver} is connected to existing graph via edges {masked_edges}.
+So, direct neighbours of node {msk_ver} are {neighbour_graph[msk_ver]} and
+two hop neighbours are {two_neighbour[msk_ver]}.
+
+Q. Compute Which community does the node {msk_ver} belongs ? (Give explanation of answer)
+Solve above community detection problem using louvain community detection algorithm using modularity score
+
+response format :
+Give response strictly in json format where first key name is "predicted_community_label" and second key is "explanation"
+
+
+=== PROMPT STRATEGY PC-2: Model-Selected Algorithm ===
+Function: prompt_comm2
+
+This is an community detection problem,
+
+In an undirected graph the nodes are numbered from 0 to {len(label_list)},
+Community labels of each node are given in following list of tuples
+where in each tuple first element represents node and second element represents community which node belongs to :
+{true_labels}
+
+If node {msk_ver} is connected to existing graph via edges {masked_edges}.
+So, direct neighbours of node {msk_ver} are {neighbour_graph[msk_ver]} and
+two hop neighbours are {two_neighbour[msk_ver]}.
+
+Q. Compute Which community does the node {msk_ver} belongs ? (Give explanation of answer)
+Solve above community detection problem using appropriate algorithm according to graph given.
+response format :
+Give response strictly in json format where first key name is "predicted_community_label" and second key is "explanation"
+
+
+=== PROMPT STRATEGY PC-3: Algorithmic Prompting (Modularity Injection) ===
+Function: prompt_comm3
+
+This is an community detection problem,
+
+In an undirected graph the nodes are numbered from 0 to {len(label_list)}, and the edges are :
+{edges_graph} This edges are provided as list of tuples of nodes which are connected by edges
+
+Community labels of each node are given in following list of tuples
+where in each tuple first element represents node and second element represents community which node belongs to :
+{true_labels}
+
+If node {msk_ver} is connected to existing graph via edges {masked_edges}.
+So, direct neighbours of node {msk_ver} are {neighbour_graph[msk_ver]}.
+
+We solve above community detection problem using louvain community detection algorithm using modularity score.
+First we calculate modularity score for the graph considering a new community for {msk_ver}.
+Modularity score Q = 1/2m * Σ(i in all nodes) [ Σ(j in all nodes) (e_ij - a_i * a_j / 2m) * δ(ci, cj) ] where m is total number of edges in the network.
+e_ij is Presence of an edge between node i and node j (1 if connected, 0 otherwise). a_i is degree of node i (number of edges connected to it). ci is Community ID assigned to node i. δ(ci, cj) is Kronecker delta function (1 if ci=cj, 0 otherwise).
+
+Now calculate the modularity gain if {msk_ver} moves to a different community of its neighbors {neighbour_graph[msk_ver]}.
+Assign community with the highest modularity gain to {msk_ver}
+
+Q. Compute Which community does the node {msk_ver} belongs ?
+
+response format :
+Give response strictly in json format where first key name is "predicted_community_label" and second key is "explanation"
+
+
+=== PROMPT STRATEGY PC-4: Local Context Only ===
+Function: prompt_comm4
+
+This is an community detection problem,
+
+In an undirected graph the nodes are numbered from 0 to {len(label_list)}.
+
+Community labels of each neighbour of node {msk_ver} are given in following list of tuples
+where in each tuple first element represents node and second element represents community which node belongs to :
+{true_labels}
+
+If node {msk_ver} is connected to existing graph via edges {masked_edges}.
+So, direct neighbours of node {msk_ver} are {neighbour_graph[msk_ver]}.
+
+We solve above community detection problem using louvain community detection algorithm using modularity score.
+First we calculate modularity score for the graph considering a new community for {msk_ver}.
+Modularity score Q = 1/2m * Σ(i in all nodes) [ Σ(j in all nodes) (e_ij - a_i * a_j / 2m) * δ(ci, cj) ] where m is total number of edges in the network.
+e_ij is Presence of an edge between node i and node j (1 if connected, 0 otherwise). a_i is degree of node i (number of edges connected to it). ci is Community ID assigned to node i. δ(ci, cj) is Kronecker delta function (1 if ci=cj, 0 otherwise).
+
+Now calculate the modularity gain if {msk_ver} moves to a different community of its neighbors {neighbour_graph[msk_ver]}.
+Assign community with the highest modularity gain to {msk_ver}
+
+Q. Compute Which community does the node {msk_ver} belongs ?
+
+response format :
+Give response strictly in json format where first key name is "predicted_community_label" and second key is "explanation"
+
+
+=====================================================================
+PART 2: LEIDEN PROMPTS (Reference: Leiden Ground Truth)
+=====================================================================
+
+=== LEIDEN STRATEGY PC-1: Zero-Shot Baseline ===
+Function: leiden_prompt_comm1
+
+This is an community detection problem,
+
+In an undirected graph the nodes are numbered from 0 to {len(label_list)}, and the edges are :
+{edges_graph} This edges are provided as list of tuples of nodes which are connected by edges
+
+Community labels of each node are given in following list of tuples
+where in each tuple first element represents node and second element represents community which node belongs to :
+{true_labels}
+
+If node {msk_ver} is connected to existing graph via edges {masked_edges}.
+So, direct neighbours of node {msk_ver} are {neighbour_graph[msk_ver]} and
+two hop neighbours are {two_neighbour[msk_ver]}.
+
+Q. Compute Which community does the node {msk_ver} belongs ? (Give explanation of answer)
+Solve above community detection problem using leiden community detection algorithm using modularity score
+
+response format :
+Response must be a single line "Answer = predicted community label"
+
+
+=== LEIDEN STRATEGY PC-2: Model-Selected Algorithm ===
+Function: leiden_prompt_comm2
+
+This is an community detection problem,
+
+In an undirected graph the nodes are numbered from 0 to {len(label_list)},
+Community labels of each node are given in following list of tuples
+where in each tuple first element represents node and second element represents community which node belongs to :
+{true_labels}
+
+If node {msk_ver} is connected to existing graph via edges {masked_edges}.
+So, direct neighbours of node {msk_ver} are {neighbour_graph[msk_ver]} and
+two hop neighbours are {two_neighbour[msk_ver]}.
+
+Q. Compute Which community does the node {msk_ver} belongs ? (Give explanation of answer)
+Solve above community detection problem using appropriate algorithm according to graph given.
+response format :
+Response must be a single line "Answer = predicted community label"
+
+
+=== LEIDEN STRATEGY PC-3: Algorithmic Prompting (Peak Accuracy) ===
+Function: leiden_prompt_comm3
+
+This is an community detection problem,
+
+In an undirected graph the nodes are numbered from 0 to {len(label_list)}, and the edges are :
+{edges_graph} This edges are provided as list of tuples of nodes which are connected by edges
+
+Community labels of each node are given in following list of tuples
+where in each tuple first element represents node and second element represents community which node belongs to :
+{true_labels}
+
+If node {msk_ver} is connected to existing graph via edges {masked_edges}.
+So, direct neighbours of node {msk_ver} are {neighbour_graph[msk_ver]}.
+
+We solve above community detection problem using leiden community detection algorithm using modularity score.
+First we calculate modularity score for the graph considering a new community for {msk_ver}.
+Modularity score Q = 1/2m * Σ(i in all nodes) [ Σ(j in all nodes) (e_ij - a_i * a_j / 2m) * δ(ci, cj) ] where m is total number of edges in the network.
+e_ij is Presence of an edge between node i and node j (1 if connected, 0 otherwise). a_i is degree of node i (number of edges connected to it). ci is Community ID assigned to node i. δ(ci, cj) is Kronecker delta function (1 if ci=cj, 0 otherwise).
+
+Now calculate the modularity gain if {msk_ver} moves to a different community of its neighbors {neighbour_graph[msk_ver]}.
+Assign community with the highest modularity gain to {msk_ver} Further calculate modularity gain if the node were to move to different community other than the communities of neighbours
+If moving the node to a different community results in a positive modularity gain (meaning it improves the overall community structure), the node is reassigned to that community.
+
+Q. Compute Which community does the node {msk_ver} belongs ?
+
+response format :
+Response must be a single line "Answer = predicted community label"
+
+
+=== LEIDEN STRATEGY PC-4: Local Context Only ===
+Function: leiden_prompt_comm4
+
+This is an community detection problem,
+
+In an undirected graph the nodes are numbered from 0 to {len(label_list)}.
+
+Community labels of each neighbour of node {msk_ver} are given in following list of tuples
+where in each tuple first element represents node and second element represents community which node belongs to :
+{true_labels}
+
+If node {msk_ver} is connected to existing graph via edges {masked_edges}.
+So, direct neighbours of node {msk_ver} are {neighbour_graph[msk_ver]}.
+
+We solve above community detection problem using leiden community detection algorithm using modularity score.
+First we calculate modularity score for the graph considering a new community for {msk_ver}.
+Modularity score Q = 1/2m * Σ(i in all nodes) [ Σ(j in all nodes) (e_ij - a_i * a_j / 2m) * δ(ci, cj) ] where m is total number of edges in the network.
+e_ij is Presence of an edge between node i and node j (1 if connected, 0 otherwise). a_i is degree of node i (number of edges connected to it). ci is Community ID assigned to node i. δ(ci, cj) is Kronecker delta function (1 if ci=cj, 0 otherwise).
+
+Now calculate the modularity gain if {msk_ver} moves to a different community of its neighbors {neighbour_graph[msk_ver]}.
+Assign community with the highest modularity gain to {msk_ver} Further calculate modularity gain if the node were to move to different community other than the communities of neighbours
+If moving the node to a different community results in a positive modularity gain (meaning it improves the overall community structure), the node is reassigned to that community.
+
+Q. Compute Which community does the node {msk_ver} belongs ?
+
+response format :
+Response must be a single line "Answer = predicted community label"

@@ -1,0 +1,11 @@
+google-generativeai>=0.3.0
+networkx>=3.0
+cdlib>=0.3.0
+leidenalg>=0.10.0
+pycombo>=0.1.7
+numpy
+matplotlib
+pandas
+scikit-learn
+scipy
+# Note: This project relies on a legacy Gemini API snapshot (Dec 2023 - May 2024).
